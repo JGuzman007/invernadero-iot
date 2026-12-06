@@ -1,0 +1,20 @@
+:root{--bg:#edf5ef;--text:#163729;--sub:#63776d;--line:#d8e8dd;--card:#fff;--accent:#147d52;--bad:#b14330}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#e3f3e8,#f7faf8);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:auto;padding:28px 18px}header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+h1{font-size:clamp(26px,4vw,42px);margin:4px 0}h2{font-size:18px;margin:0 0 8px}h3{font-size:15px;margin:14px 0 8px}
+.eyebrow{color:var(--accent);font-weight:800;letter-spacing:2px;font-size:12px;margin:0}
+.status{display:flex;gap:8px;flex-wrap:wrap}.pill{border-radius:30px;padding:8px 14px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:700}.pill.ok{color:#087443}.pill.bad{color:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 25px #17482c0a}
+.card span{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--accent)}.card h2{min-height:44px;margin:12px 0}
+.card strong{font-size:clamp(28px,4vw,44px)}.card small{margin-left:6px;color:var(--sub)}
+.panel{margin-top:18px}.muted,footer{color:var(--sub);font-size:14px}footer{font-size:12px;padding:20px 0}
+.ctrl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ctrl{border:1px solid var(--line);border-radius:14px;padding:14px}.ctrl h3{margin-top:0}.ctrl p{margin:6px 0 10px;font-size:13px;color:var(--sub)}
+button{border:0;border-radius:10px;padding:10px 16px;margin:3px 4px 3px 0;background:var(--accent);color:#fff;font-weight:700;cursor:pointer}
+button.off{background:#5c6f66}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid #7bc5a2;outline-offset:2px}
+.sp{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;max-width:560px}.sp label{display:flex;flex-direction:column;gap:6px;font-size:14px}
+input{padding:10px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-top:10px;text-align:left}td,th{padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:12px;color:var(--sub)}
+@media(max-width:850px){.grid,.ctrl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.grid,.ctrl-grid{grid-template-columns:1fr}.card h2{min-height:auto}}

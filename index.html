@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Invernadero IoT</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><div><p class="eyebrow">MONITOREO Y CONTROL REMOTO · MQTT</p><h1>🌿 Invernadero IoT</h1></div>
+<div class="status"><span id="broker" class="pill">Broker: conectando…</span><span id="equipo" class="pill">Equipo: --</span></div></header>
+
+<section class="grid">
+<article class="card"><span>SH1 · ID209</span><h2>Humedad del suelo</h2><strong id="suelo">--</strong><small>%</small></article>
+<article class="card"><span>TEMP · ID252</span><h2>Temperatura</h2><strong id="temperatura">--</strong><small>°C</small></article>
+<article class="card"><span>LUZ · ID253</span><h2>Sensor de luz</h2><strong id="luz">--</strong><small>estado digital</small></article>
+<article class="card"><span>DHT11 · AIRE</span><h2>Humedad del aire</h2><strong id="aire">--</strong><small>%</small></article>
+</section>
+
+<section class="panel"><h2>Control</h2>
+<p class="muted">Modo actual: <b id="modo">--</b> · Cualquier ON/OFF manual cambia el equipo a MANUAL. La bomba manual se apaga sola a los 2 min.</p>
+<div class="ctrl-grid">
+<div class="ctrl"><h3>Bomba</h3><p>Estado: <b id="s-bomba">--</b></p><button data-cmd="bomba" data-val="ON">ON</button><button data-cmd="bomba" data-val="OFF" class="off">OFF</button></div>
+<div class="ctrl"><h3>Ventilador</h3><p>Estado: <b id="s-vent">--</b></p><button data-cmd="ventilador" data-val="ON">ON</button><button data-cmd="ventilador" data-val="OFF" class="off">OFF</button></div>
+<div class="ctrl"><h3>Luz artificial</h3><p>Estado: <b id="s-luz">--</b></p><button data-cmd="luz" data-val="ON">ON</button><button data-cmd="luz" data-val="OFF" class="off">OFF</button></div>
+<div class="ctrl"><h3>Modo</h3><p>Automático aplica los setpoints</p><button data-cmd="modo" data-val="AUTO">AUTOMÁTICO</button><button data-cmd="modo" data-val="MANUAL" class="off">MANUAL</button></div>
+</div>
+<h3>Setpoints</h3>
+<div class="sp">
+<label>Ventilador ON si temperatura &gt; (°C)<input id="in-temp" type="number" min="5" max="50" step="0.5"></label><button id="btn-temp">Enviar</button>
+<label>Bomba ON si humedad del suelo &lt; (%)<input id="in-suelo" type="number" min="0" max="100" step="1"></label><button id="btn-suelo">Enviar</button>
+</div>
+<p class="muted">Actuales en el equipo: temperatura <b id="cur-temp">--</b> °C · suelo <b id="cur-suelo">--</b> %</p>
+<p id="msg" class="muted" role="status"></p>
+</section>
+
+<section class="panel"><h2>Historial (ThingSpeak, cada ~20 s)</h2><p id="fecha" class="muted">Esperando…</p>
+<div class="scroll"><table><thead><tr><th>Fecha</th><th>Suelo (%)</th><th>Temp (°C)</th><th>Luz</th><th>Aire (%)</th></tr></thead><tbody id="historial"><tr><td colspan="5">Sin datos</td></tr></tbody></table></div></section>
+<footer>Broker MQTT público: cualquiera que conozca el tópico podría ver o enviar comandos. Úsalo solo para pruebas académicas.</footer>
+</main>
+<script src="https://unpkg.com/mqtt@5/dist/mqtt.min.js"></script>
+<script src="config.js"></script><script src="app.js"></script></body></html>
